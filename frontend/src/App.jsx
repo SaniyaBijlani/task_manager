@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 
@@ -29,10 +31,8 @@ export default function App() {
           path="/"
           element={
             <ProtectedRoute isAuthenticated={isAuthenticated}>
-              <div style={{ padding: "2rem" }}>
-                <h2>Home Planner (Coming in Phase 5)</h2>
-                <button onClick={handleLogout}>Logout</button>
-              </div>
+              <Navbar onLogout={handleLogout} />
+              <HomePage />
             </ProtectedRoute>
           }
         />
